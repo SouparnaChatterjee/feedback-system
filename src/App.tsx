@@ -1,26 +1,23 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import FeedbackForm from "./components/FeedbackForm";
+import FeedbackList from "./components/FeedbackList";
+import { Feedback } from "./types";
 
-function App() {
+const App: React.FC = () => {
+  const [feedbacks, setFeedbacks] = useState<Feedback[]>([]);
+
+  const handleAddFeedback = (feedback: Feedback) => {
+    setFeedbacks((prev) => [feedback, ...prev]);
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div style={{ margin: "2rem" }}>
+      <h1>Aromatic Bar - Feedback System</h1>
+      <FeedbackForm onSubmit={handleAddFeedback} />
+      <hr style={{ margin: "2rem 0" }} />
+      <FeedbackList feedbacks={feedbacks} />
     </div>
   );
-}
+};
 
 export default App;
